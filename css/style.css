@@ -1,0 +1,60 @@
+  :root { --ink: #17301f; --paper: #fffdf3; --grass: #4f9a3c; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; overflow: hidden; }
+  body { font: 14px/1.5 system-ui, sans-serif; color: var(--ink); background: #8fd0ff; }
+  canvas { display: block; cursor: crosshair; }
+  .panel {
+    position: fixed; left: 16px; padding: 10px 14px; pointer-events: none;
+    background: var(--paper); border: 3px solid var(--ink); box-shadow: 5px 5px 0 rgba(23,48,31,.35);
+  }
+  #title { top: 16px; }
+  h1 { font: 700 26px Silkscreen, monospace; color: var(--grass); }
+  #controls { bottom: 16px; }
+  kbd { display: inline-block; min-width: 90px; font-weight: 700; font-family: inherit; }
+  #crosshair { position: fixed; left: 50%; top: 50%; width: 18px; height: 18px; transform: translate(-50%, -50%); pointer-events: none;
+    background: linear-gradient(#fff, #fff) center / 2px 100% no-repeat, linear-gradient(#fff, #fff) center / 100% 2px no-repeat;
+    filter: drop-shadow(0 0 1px #000); }
+  #hud { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); text-align: center; pointer-events: none; }
+  #blockName { display: inline-block; margin-bottom: 6px; padding: 0 10px; background: var(--paper); border: 2px solid var(--ink); font-weight: 700; }
+  #hotbar { display: flex; gap: 6px; }
+  .slot { position: relative; width: 56px; height: 56px; padding: 8px; background: var(--paper); border: 3px solid var(--ink); }
+  .slot img { width: 100%; height: 100%; image-rendering: pixelated; }
+  .slot span { position: absolute; top: 0; left: 4px; font-size: 11px; font-weight: 700; color: #fff; text-shadow: 0 0 3px #000; }
+  .slot.active { border-color: #fff; box-shadow: 0 0 0 4px var(--ink); transform: translateY(-6px); }
+  @media (max-width: 850px) { #controls { top: 64px; bottom: auto; left: auto; right: 16px; font-size: 12px; } }
+
+/* ===== HUD shell ===== */
+[hidden] { display: none !important; }
+#hudTop { position: fixed; top: 16px; right: 16px; display: flex; gap: 8px; align-items: center; }
+.hud, #menu { background: var(--paper); border: 3px solid var(--ink); box-shadow: 4px 4px 0 rgba(23,48,31,.35); }
+#netPill { display: flex; align-items: center; gap: 8px; padding: 3px 12px; font-weight: 700; }
+#netPill i { width: 10px; height: 10px; border-radius: 50%; background: #999; }
+#netPill.ok i { background: #3fae5a; }
+#netPill.off i { background: #c0392b; }
+#netPill.busy i { background: #e4b52e; animation: blink 1s infinite; }
+@keyframes blink { 50% { opacity: .25; } }
+button { font: inherit; font-weight: 700; color: var(--ink); background: var(--paper); border: 3px solid var(--ink); padding: 3px 12px; cursor: pointer; }
+button:hover { background: #e9f5d8; }
+#banner { position: fixed; top: 64px; left: 50%; transform: translateX(-50%); display: flex; gap: 12px; align-items: center; padding: 8px 14px; max-width: 90vw; }
+#menuBack { position: fixed; inset: 0; display: grid; place-items: center; background: rgba(23,48,31,.45); }
+#menu { padding: 16px 20px; width: min(340px, 90vw); display: grid; gap: 8px; }
+#menu h2 { font: 700 20px Silkscreen, monospace; color: var(--grass); }
+#menu h3 { font-size: 12px; text-transform: uppercase; margin-top: 6px; }
+#menu p { font-size: 12px; }
+
+/* ===== Chat and leaderboard ===== */
+#chat { position: fixed; right: 16px; bottom: 16px; width: min(300px, 40vw); display: grid; gap: 6px; }
+#chatLog { display: flex; flex-direction: column; justify-content: flex-end; max-height: 180px; overflow: hidden; font-size: 13px; pointer-events: none; }
+#chatLog div { background: rgba(255,253,243,.88); padding: 1px 8px; margin-top: 2px; border-left: 3px solid var(--ink); overflow-wrap: anywhere; }
+#chatLog .sys { font-style: italic; opacity: .8; }
+#chat:not(.open) #chatLog .faded { display: none; }
+#chatInput { font: inherit; padding: 4px 8px; border: 3px solid var(--ink); background: var(--paper); color: var(--ink); }
+.bubble { position: fixed; left: 0; top: 0; pointer-events: none; max-width: 220px; padding: 3px 9px; margin-top: -6px;
+  background: #fff; border: 2px solid var(--ink); border-radius: 8px; font-size: 13px; font-weight: 600; text-align: center; overflow-wrap: anywhere; }
+#leaderboard { position: fixed; top: 60px; right: 16px; min-width: 150px; padding: 6px 10px; font-size: 12px; }
+#leaderboard h4 { font: 700 12px Silkscreen, monospace; color: var(--grass); }
+#leaderboard ol { list-style: none; }
+#leaderboard li { display: flex; justify-content: space-between; gap: 12px; }
+#leaderboard .me { font-weight: 700; }
+@media (max-width: 1000px) { #chat { bottom: 90px; } }
+@media (max-width: 850px) { #leaderboard { display: none; } }
